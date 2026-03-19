@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RL.8 Study Guide and Mastery Game</title>
+  <style>
+    :root{
+      --deep-gold:#b8860b;
+      --mid-gold:#d4af37;
+      --soft-gold:#f6e3a1;
+      --deep-pink:#b34774;
+      --mid-pink:#d96d98;
+      --soft-pink:#fde3ee;
+      --scarlet:#b22222;
+      --soft-scarlet:#ffd6d6;
+      --ink:#2b1b1b;
+      --white:#ffffff;
+      --shadow:0 12px 30px rgba(0,0,0,.18);
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: Georgia, "Times New Roman", serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(246,227,161,.30), transparent 24%),
+        radial-gradient(circle at 85% 25%, rgba(217,109,152,.28), transparent 24%),
+        radial-gradient(circle at 28% 80%, rgba(178,34,34,.18), transparent 20%),
+        radial-gradient(circle at 75% 75%, rgba(212,175,55,.18), transparent 20%),
+        linear-gradient(135deg, #8d2348 0%, #c58f2e 45%, #b22222 100%);
+      min-height:100vh;
+    }
+
+    .swirl-overlay{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 10% 10%, transparent 0 12%, rgba(255,255,255,.05) 12.5% 13%, transparent 13.5%),
+        radial-gradient(circle at 80% 30%, transparent 0 10%, rgba(255,255,255,.04) 10.5% 11%, transparent 11.5%),
+        radial-gradient(circle at 30% 85%, transparent 0 14%, rgba(255,255,255,.04) 14.5% 15%, transparent 15.5%);
+    }
+
+    .container{
+      max-width:1140px;
+      margin:0 auto;
+      padding:24px 18px 48px;
+      position:relative;
+      z-index:1;
+    }
+
+    .progress-shell{
+      background:rgba(255,255,255,.85);
+      border-radius:999px;
+      padding:7px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+      position:sticky;
+      top:10px;
+      z-index:20;
+    }
+
+    .progress-track{
+      background:#ead7d7;
+      border-radius:999px;
+      overflow:hidden;
+      height:22px;
+      position:relative;
+    }
+
+    .progress-bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(135deg, var(--mid-gold), var(--mid-pink), var(--scarlet));
+      transition:width .35s ease;
+    }
+
+    .progress-label{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:.95rem;
+      font-weight:bold;
+      color:#2b1b1b;
+    }
+
+    .card{
+      background:rgba(255,255,255,.97);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:28px;
+      margin:18px 0;
+      border:1px solid rgba(179,71,116,.15);
+    }
+
+    h1,h2,h3{
+      margin-top:0;
+    }
+
+    h1{
+      font-size:2rem;
+      text-align:center;
+      color:#8d2348;
+    }
+
+    h2{
+      color:#8d2348;
+      border-bottom:4px solid var(--mid-gold);
+      padding-bottom:8px;
+      margin-bottom:18px;
+    }
+
+    h3{
+      color:#9c6a0c;
+      margin-top:22px;
+    }
+
+    p, li{
+      font-size:1.05rem;
+      line-height:1.7;
+    }
+
+    .intro{
+      text-align:center;
+    }
+
+    .name-wrap{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:20px;
+    }
+
+    input[type="text"]{
+      padding:14px 16px;
+      width:320px;
+      border:2px solid var(--mid-pink);
+      border-radius:12px;
+      font-size:1rem;
+      font-family:Georgia, "Times New Roman", serif;
+      outline:none;
+    }
+
+    button{
+      background:linear-gradient(135deg, var(--mid-gold), var(--mid-pink), var(--scarlet));
+      color:white;
+      border:none;
+      border-radius:12px;
+      padding:12px 20px;
+      font-size:1rem;
+      font-family:Georgia, "Times New Roman", serif;
+      cursor:pointer;
+      box-shadow:0 8px 18px rgba(141,35,72,.22);
+    }
+
+    button:hover{
+      opacity:.96;
+      transform:translateY(-1px);
+    }
+
+    .nav{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:24px;
+    }
+
+    .hidden{display:none}
+
+    .standard-box{
+      background:linear-gradient(180deg, #fff8ed, #fff1f7);
+      border-left:6px solid var(--scarlet);
+      padding:16px;
+      border-radius:14px;
+      margin:14px 0 18px;
+    }
+
+    .text-box{
+      background:#fffdfa;
+      border:1px solid #ead7d7;
+      border-radius:14px;
+      padding:18px;
+      margin:16px 0;
+    }
+
+    .poem-box{
+      white-space:pre-line;
+      font-size:1.08rem;
+      line-height:1.8;
+    }
+
+    .question-block{
+      background:#fff9fc;
+      border:1px solid #efd5df;
+      border-radius:16px;
+      padding:18px;
+      margin:18px 0;
+    }
+
+    .model-box{
+      background:#fffaf0;
+      border-left:6px solid var(--mid-gold);
+      border-radius:14px;
+      padding:16px;
+      margin:14px 0;
+    }
+
+    .answer-demo{
+      background:#fffdf7;
+      border:1px solid #ecdca3;
+      border-radius:14px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .option{
+      border:1px solid #dfc7d2;
+      border-radius:12px;
+      padding:12px 14px;
+      margin:10px 0;
+      background:white;
+      cursor:pointer;
+    }
+
+    .option:hover{
+      background:#fff3f8;
+    }
+
+    .option.correct{
+      background:#fff6d9;
+      border:2px solid var(--deep-gold);
+    }
+
+    .option.incorrect{
+      background:#fdecef;
+      border:2px solid var(--scarlet);
+    }
+
+    .option.selected{
+      border:2px solid var(--mid-pink);
+      background:#fdeef4;
+    }
+
+    .small-note{
+      font-size:.96rem;
+      color:#444;
+      font-style:italic;
+    }
+
+    .pill{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      background:#fff0f5;
+      color:#8d2348;
+      font-size:.95rem;
+      margin:4px 6px 4px 0;
+      border:1px solid #efc9d7;
+    }
+
+    .hint-box{
+      margin-top:14px;
+      border-radius:14px;
+      background:linear-gradient(135deg,#fff8eb,#fff0f7);
+      border:1px solid #eed2dc;
+      padding:12px 14px;
+    }
+
+    .hint-title{
+      font-weight:bold;
+      color:#8d2348;
+      margin-bottom:6px;
+    }
+
+    .thinking{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-style:italic;
+      color:#4a3838;
+    }
+
+    .dots{
+      display:inline-flex;
+      gap:4px;
+    }
+
+    .dots span{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--mid-pink);
+      animation:bounce 1.2s infinite ease-in-out;
+      display:inline-block;
+    }
+
+    .dots span:nth-child(2){animation-delay:.15s}
+    .dots span:nth-child(3){animation-delay:.3s}
+
+    @keyframes bounce{
+      0%, 80%, 100% {transform:translateY(0); opacity:.4;}
+      40% {transform:translateY(-6px); opacity:1;}
+    }
+
+    .hint-content{
+      margin-top:10px;
+      display:none;
+    }
+
+    .hint-content.show{display:block}
+
+    .feedback-box{
+      margin-top:14px;
+      border-radius:14px;
+      padding:14px;
+      display:none;
+    }
+
+    .feedback-box.show{display:block}
+
+    .feedback-correct{
+      background:#fff8dc;
+      border:1px solid #d8bc63;
+      color:#6c5200;
+    }
+
+    .feedback-wrong{
+      background:#fff4f5;
+      border:1px solid #d9a1aa;
+      color:#6d2432;
+    }
+
+    .drag-shell{
+      background:#fffdfa;
+      border:1px solid #ead7d7;
+      border-radius:18px;
+      padding:18px;
+      margin-top:12px;
+    }
+
+    .drag-bank{
+      display:grid;
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .drag-item{
+      padding:12px;
+      background:linear-gradient(135deg,#fff5dc,#ffeaf2);
+      border:2px solid #efcc8c;
+      border-radius:12px;
+      cursor:grab;
+    }
+
+    .drop-zone{
+      min-height:80px;
+      border:3px dashed var(--scarlet);
+      border-radius:14px;
+      background:#fff4f6;
+      padding:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-weight:bold;
+      color:#8d2348;
+    }
+
+    .drop-zone.filled{
+      background:#fff7df;
+      border-style:solid;
+    }
+
+    .certificate{
+      border:10px double #8d2348;
+      background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,248,235,.98));
+      padding:36px;
+      border-radius:18px;
+      text-align:center;
+      position:relative;
+    }
+
+    .seal{
+      width:110px;
+      height:110px;
+      margin:18px auto;
+      border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, #fff8c8, var(--mid-gold) 70%);
+      border:5px solid #8c6610;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:2.3rem;
+      font-weight:bold;
+      color:#6f5200;
+      box-shadow:0 8px 20px rgba(0,0,0,.15);
+      position:relative;
+    }
+
+    .seal::before,
+    .seal::after{
+      content:"";
+      position:absolute;
+      bottom:-22px;
+      width:22px;
+      height:34px;
+      background:linear-gradient(180deg,#c43c63,#8d2348);
+      clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+    }
+
+    .seal::before{left:26px}
+    .seal::after{right:26px}
+
+    .score-box{
+      font-size:1.2rem;
+      font-weight:bold;
+      color:#8c6610;
+      margin-top:12px;
+    }
+
+    .warning{
+      background:#fff1f2;
+      border-left:6px solid var(--scarlet);
+      padding:14px;
+      border-radius:12px;
+      margin-top:16px;
+    }
+
+    .footer-note{
+      text-align:center;
+      color:#fff3f5;
+      font-size:.95rem;
+      margin-top:16px;
+      font-weight:600;
+      letter-spacing:.5px;
+    }
+
+    @media print{
+      body{background:white !important;}
+      .swirl-overlay,.progress-shell,.nav,.footer-note,button{display:none !important;}
+      .container{max-width:100%;padding:0;}
+      .card{box-shadow:none;border:none;margin:0;padding:0;}
+      #screen-certificate{display:block !important;}
+      .certificate{margin-top:30px;page-break-inside:avoid;}
+    }
+  </style>
+</head>
+<body>
+<div class="swirl-overlay"></div>
+
+<div class="container">
+  <div class="progress-shell">
+    <div class="progress-track">
+      <div id="progressBar" class="progress-bar"></div>
+      <div id="progressLabel" class="progress-label">Progress: 0%</div>
+    </div>
+  </div>
+
+  <section id="screen-home" class="card">
+    <h1>RL.8 Study Guide and Mastery Game</h1>
+    <div class="intro">
+      <p>Welcome. This review game will help you study <strong>RL.8.2, RL.8.3, RL.8.4, and RL.8.6</strong> using one poem and one narrative passage.</p>
+      <p>You will read, review each standard one at a time, answer EOG-style questions, and earn a certificate if you score <strong>80% or higher</strong>.</p>
+      <div>
+        <span class="pill">Theme and Central Idea</span>
+        <span class="pill">Character Development</span>
+        <span class="pill">Figurative Language</span>
+        <span class="pill">Point of View</span>
+      </div>
+      <div class="name-wrap">
+        <input id="studentName" type="text" placeholder="Enter your full name" maxlength="40" />
+        <button id="startBtn">Begin</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-overview" class="card hidden">
+    <h2>Recap and Study Guide</h2>
+    <p>This review is chunked into four standards. In each section, you will see the exact standard, examples from the text, modeled EOG-style questions, and a check for understanding before moving on.</p>
+    <div class="standard-box">
+      <p><strong>RL.8.2:</strong> Determine a theme or central idea of a text and analyze its development over the course of the text, including its relationship to the characters, setting, and plot; provide an objective summary of the text.</p>
+      <p><strong>RL.8.3:</strong> Analyze how particular lines of dialogue or incidents in a story or drama propel the action, reveal aspects of a character, or provoke a decision.</p>
+      <p><strong>RL.8.4:</strong> Determine the meaning of words and phrases as they are used in a text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning and tone, including analogies or allusions to other texts.</p>
+      <p><strong>RL.8.6:</strong> Analyze how differences in the points of view of the characters and the audience or reader create such effects as suspense or humor.</p>
+    </div>
+    <div class="nav">
+      <button data-nav="back">Back</button>
+      <button data-nav="next">Next</button>
+    </div>
+  </section>
+
+  <section id="screen-maintext" class="card hidden">
+    <h2>Understanding the Poem</h2>
+
+    <div class="text-box poem-box">I have studied many times
+The marble which was chiseled for me--
+A boat with a furled sail at rest in a harbor.
+In truth it pictures not my destination
+But my life.
+For love was offered me and I shrank from its disillusionment;
+Sorrow knocked at my door, but I was afraid;
+Ambition called to me, but I dreaded the chances.
+Yet all the while I hungered for meaning in my life.
+And now I know that we must lift the sail
+And catch the winds of destiny
+Wherever they drive the boat.
+To put meaning in one's life may end in madness,
+But life without meaning is the torture
+Of restlessness and vague desire--
+It is a boat longing for the sea and yet afraid.</div>
+
+    <h3>Line-by-Line Analysis</h3>
+
+    <div class="model-box">
+      <p><strong>“I have studied many times”</strong></p>
+      <p><strong>Device/Technique:</strong> reflective tone; first-person point of view</p>
+      <p><strong>Analysis:</strong> The poem opens with a reflective, almost confessional voice. The phrase “many times” suggests repetition, which shows that the speaker has returned again and again to the same memory or realization. This repetition creates a tone of regret and deep contemplation. The first-person point of view is important because it makes the poem feel personal and intimate, as though the speaker is revealing a truth learned too late.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“The marble which was chiseled for me—”</strong></p>
+      <p><strong>Device/Technique:</strong> imagery; symbol; foreshadowing of death</p>
+      <p><strong>Analysis:</strong> “Marble” creates a visual image of a gravestone. The word choice is deliberate because marble is cold, hard, and permanent. That gives the line a solemn, final feeling. The speaker is not just looking at any object; he is looking at something made to mark his death. This introduces the idea that the poem is a reflection on an entire life, not just one moment. The line also creates seriousness because the speaker is judging his life from the perspective of the end.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“A boat with a furled sail at rest in a harbor.”</strong></p>
+      <p><strong>Device/Technique:</strong> extended metaphor; symbolism; imagery</p>
+      <p><strong>Analysis:</strong> This is the central image of the poem. The boat symbolizes the speaker’s life. A “furled sail” means the sail is tied up, unused, and unable to catch the wind. A boat “at rest in a harbor” is safe, but it is also motionless. Masters uses this extended metaphor to suggest that the speaker lived cautiously and remained emotionally or spiritually still. The word choice matters: “rest” sounds peaceful at first, but in context it becomes a negative kind of stillness, one caused by fear rather than contentment.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“In truth it pictures not my destination / But my life.”</strong></p>
+      <p><strong>Device/Technique:</strong> contrast; shift in meaning; direct clarification</p>
+      <p><strong>Analysis:</strong> Here the speaker explains the metaphor directly. The contrast between “destination” and “life” is important. A reader might first assume the boat symbolizes death or the afterlife, but the speaker corrects that assumption. Instead, the boat represents how he lived. This clarification sharpens the poem’s meaning and forces the reader to think about life as a journey that requires movement, purpose, and courage.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“For love was offered me and I shrank from its disillusionment;”</strong></p>
+      <p><strong>Device/Technique:</strong> personification; diction; emotional conflict</p>
+      <p><strong>Analysis:</strong> Love is presented almost like an opportunity placed before the speaker. The verb “offered” suggests that life gave him something valuable, but the speaker refused it. The phrase “I shrank” reveals fear and weakness. It suggests withdrawal, not strength. The word “disillusionment” is especially important. Instead of focusing on joy, the speaker focuses on the possibility of disappointment. This diction reveals that fear of emotional pain kept him from accepting love fully.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“Sorrow knocked at my door, but I was afraid;”</strong></p>
+      <p><strong>Device/Technique:</strong> personification; metaphor; sound imagery</p>
+      <p><strong>Analysis:</strong> Sorrow is personified as something that “knocked,” making pain seem like a visitor arriving at the speaker’s home. This image suggests that suffering is a natural part of life that eventually comes to everyone. The speaker’s response, however, is fear rather than acceptance. The line shows that he not only avoided joy when it seemed risky, but also avoided confronting pain when it arrived. That deepens the theme because it shows a pattern of retreat from all intense human experiences.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“Ambition called to me, but I dreaded the chances.”</strong></p>
+      <p><strong>Device/Technique:</strong> personification; diction; parallel structure</p>
+      <p><strong>Analysis:</strong> Ambition is personified as something that “called,” which makes it sound active, inviting, and full of possibility. The line parallels the earlier references to love and sorrow, creating a pattern: life repeatedly offered experiences, and the speaker repeatedly turned away. The phrase “dreaded the chances” reveals that the speaker feared risk more than he desired success. The word “chances” implies uncertainty, and the word “dreaded” is stronger than simple dislike. It shows deep anxiety.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“Yet all the while I hungered for meaning in my life.”</strong></p>
+      <p><strong>Device/Technique:</strong> contrast; metaphor; diction</p>
+      <p><strong>Analysis:</strong> “Yet” signals a turning point in thought. The speaker contrasts his fearful choices with his inner longing. The word “hungered” is a metaphor that suggests something intense, physical, and impossible to ignore. Hunger is not mild; it is urgent. Masters chooses this word to show that the desire for meaning was always strong, even while fear controlled the speaker’s actions. This line is crucial because it reveals the speaker’s internal conflict: he wanted purpose, but he feared the path required to gain it.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“And now I know that we must lift the sail”</strong></p>
+      <p><strong>Device/Technique:</strong> metaphor; shift in tone; universal statement</p>
+      <p><strong>Analysis:</strong> This line marks the poem’s major realization. The speaker shifts from talking only about “I” to saying “we,” which broadens the lesson from personal regret to universal truth. “Lift the sail” continues the boat metaphor, but now the image becomes active rather than passive. Earlier the sail was furled and unused; now it must be raised. The line suggests that meaningful living requires action, courage, and willingness to move forward.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“And catch the winds of destiny”</strong></p>
+      <p><strong>Device/Technique:</strong> metaphor; abstract imagery; elevated diction</p>
+      <p><strong>Analysis:</strong> The “winds of destiny” symbolize the unseen forces, chances, and opportunities that move life forward. The word “catch” implies readiness and responsiveness. A person cannot control the wind, but can choose whether to let it fill the sail. The word “destiny” raises the poem’s tone and makes the message feel philosophical. The line suggests that life involves uncertainty, but meaning comes from engaging with that uncertainty instead of hiding from it.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“Wherever they drive the boat.”</strong></p>
+      <p><strong>Device/Technique:</strong> continuation of extended metaphor; uncertainty; acceptance</p>
+      <p><strong>Analysis:</strong> This line acknowledges that life does not always move according to a fixed plan. The word “wherever” emphasizes unpredictability. The speaker now accepts that uncertainty is part of living fully. Earlier he feared risk, but this line shows a changed understanding: the unknown should be faced, not avoided. The boat image now suggests trust, movement, and surrender to experience rather than fearful stillness.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“To put meaning in one's life may end in madness,”</strong></p>
+      <p><strong>Device/Technique:</strong> paradox; cautionary tone</p>
+      <p><strong>Analysis:</strong> This line introduces a paradox. The speaker admits that seeking meaning is difficult and may lead to struggle, obsession, or emotional risk. The word “madness” is dramatic and unsettling. Masters uses it to show that a meaningful life is not safe or simple. This prevents the poem from sounding overly idealistic. The speaker is honest: purpose has a cost.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“But life without meaning is the torture”</strong></p>
+      <p><strong>Device/Technique:</strong> contrast; strong diction; tone shift</p>
+      <p><strong>Analysis:</strong> The conjunction “But” sets up a direct contrast with the previous line. Even if meaning is risky, a meaningless life is worse. The word “torture” is extremely strong diction. It emphasizes that emptiness is not just sad or disappointing; it is painful and unbearable. This word choice intensifies the emotional force of the poem and shows how deeply the speaker regrets his earlier fear.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“Of restlessness and vague desire—”</strong></p>
+      <p><strong>Device/Technique:</strong> abstract diction; emotional imagery</p>
+      <p><strong>Analysis:</strong> These words describe a life of constant dissatisfaction. “Restlessness” suggests unease and inability to feel settled. “Vague desire” suggests wanting something important but not fully reaching or naming it. Together, these words create an emotional image of inner emptiness. The diction is soft in sound but heavy in meaning, which reinforces the speaker’s sorrowful, reflective tone.</p>
+    </div>
+
+    <div class="model-box">
+      <p><strong>“It is a boat longing for the sea and yet afraid.”</strong></p>
+      <p><strong>Device/Technique:</strong> concluding metaphor; symbolism; paradox</p>
+      <p><strong>Analysis:</strong> This final line completes the extended metaphor. The boat symbolizes the human life that yearns for purpose, adventure, love, and achievement, but fear prevents movement. The paradox is powerful: the boat longs for the sea, which is exactly where it belongs, yet it is afraid to go there. This captures the speaker’s regret perfectly. The final image leaves the reader with a universal message about human hesitation, fear, and the cost of never fully living.</p>
+    </div>
+
+    <div class="nav">
+      <button data-nav="back">Back</button>
+      <button data-nav="next">Next</button>
+    </div>
+  </section>
+
+  <section id="screen-rl82" class="card hidden">
+    <h2>RL.8.2</h2>
+    <div class="standard-box">
+      <p><strong>What the standard says:</strong> Determine a theme or central idea of a text and analyze its development over the course of the text, including its relationship to the characters, setting, and plot; provide an objective summary of the text.</p>
+    </div>
+    <h3>Reminder</h3>
+    <p>This standard asks you to figure out the text’s deeper message and explain how that message develops from beginning to end.</p>
+
+    <div class="hint-box">
+      <div class="hint-title">Thinking Hint</div>
+      <div class="thinking">
+        <span>Ask: What lesson does the speaker learn, and how do the lines build that lesson?</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <button class="hint-toggle" data-target="hint82">Show Hint</button>
+      <div id="hint82" class="hint-content">Theme is not one word. It is a message about life, people, choices, or human experience.</div>
+    </div>
+
+    <h3>Modeled Example 1: Theme</h3>
+    <div class="model-box">
+      <p><strong>EOG-Type Question:</strong> Which statement best expresses a theme of the poem?</p>
+      <p><strong>Answer Choices:</strong></p>
+      <p>A. People should avoid all risks in order to stay safe.<br>
+      B. A meaningful life requires courage, even when uncertainty exists.<br>
+      C. Sorrow is more powerful than love or ambition.<br>
+      D. Harbors are safer than the open sea.</p>
+      <div class="answer-demo">
+        <p><strong>How to answer using the text:</strong> The speaker looks back and admits fear prevented action. By the end, the speaker realizes people “must lift the sail” and follow destiny. That shift shows the poem teaches that meaning comes from taking risks and moving forward.</p>
+        <p><strong>Correct Answer:</strong> B. A meaningful life requires courage, even when uncertainty exists.</p>
+      </div>
+    </div>
+
+    <h3>Modeled Example 2: Development of Theme</h3>
+    <div class="model-box">
+      <p><strong>EOG-Type Question:</strong> How does the poem develop its theme over the course of the text?</p>
+      <p><strong>Answer Choices:</strong></p>
+      <p>A. It begins with the speaker praising safety and ends with the same belief unchanged.<br>
+      B. It moves from regret over fear-driven choices to a realization that meaning comes from action.<br>
+      C. It shifts from humor to anger without revealing a lesson.<br>
+      D. It explains how boats are built and used in harbors.</p>
+      <div class="answer-demo">
+        <p><strong>How to answer using the text:</strong> Early lines show the speaker shrinking from love, sorrow, and ambition. Later lines reveal a new understanding: one must lift the sail and follow destiny. This change develops the poem’s message from regret to wisdom.</p>
+        <p><strong>Correct Answer:</strong> B. It moves from regret over fear-driven choices to a realization that meaning comes from action.</p>
+      </div>
+    </div>
+
+    <div class="question-block" id="rl82q1"></div>
+    <div class="nav">
+      <button data-nav="back">Back</button>
+      <button data-nav="next">Next</button>
+    </div>
+  </section>
+
+  <section id="screen-rl83" class="card hidden">
+    <h2>RL.8.3</h2>
+    <div class="standard-box">
+      <p><strong>What the standard says:</strong> Analyze how particular lines of dialogue or incidents in a story or drama propel the action, reveal aspects of a character, or provoke a decision.</p>
+    </div>
+    <h3>Reminder</h3>
+    <p>This standard asks you to study how a character’s words, actions, or important events move the story forward or reveal who the character is.</p>
+
+    <div class="hint-box">
+      <div class="hint-title">Thinking Hint</div>
+      <div class="thinking">
+        <span>Ask: What does this event reveal, and what happens next because of it?</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <button class="hint-toggle" data-target="hint83">Show Hint</button>
+      <div id="hint83" class="hint-content">Strong answers connect a specific incident or line of dialogue to character change, conflict, or the next important event.</div>
+    </div>
+
+    <h3>Modeled Example 1: Incident Revealing Character</h3>
+    <div class="model-box">
+      <p><strong>EOG-Type Question:</strong> How does Alina’s wish at the well reveal an aspect of her character?</p>
+      <p><strong>Answer Choices:</strong></p>
+      <p>A. It shows she is completely selfish from the beginning.<br>
+      B. It reveals her insecurity and fear of failure.<br>
+      C. It proves she dislikes Tomas.<br>
+      D. It shows she does not care about learning.</p>
+      <div class="answer-demo">
+        <p><strong>How to answer using the text:</strong> Right before making the wish, Alina says, “I try so hard, but it never feels like enough.” Later she admits she spoke because she felt “small and afraid of failing.” The wish reveals insecurity more than cruelty.</p>
+        <p><strong>Correct Answer:</strong> B. It reveals her insecurity and fear of failure.</p>
+      </div>
+    </div>
+
+    <h3>Modeled Example 2: Incident Propelling the Action</h3>
+    <div class="model-box">
+      <p><strong>EOG-Type Question:</strong> Which incident most directly propels the story toward its resolution?</p>
+      <p><strong>Answer Choices:</strong></p>
+      <p>A. Alina first visiting the well with Tomas.<br>
+      B. The teacher announcing the academic challenge.<br>
+      C. The spirit revealing that Tomas secretly asked for Alina’s wish to be granted.<br>
+      D. Students gathering in the village hall.</p>
+      <div class="answer-demo">
+        <p><strong>How to answer using the text:</strong> The spirit’s revelation changes Alina’s understanding of her success and Tomas’s sacrifice. That knowledge pushes her to apologize, share the scholarship opportunity, and repair the friendship. Because it leads directly to those actions, it propels the story toward resolution.</p>
+        <p><strong>Correct Answer:</strong> C. The spirit revealing that Tomas secretly asked for Alina’s wish to be granted.</p>
+      </div>
+    </div>
+
+    <div class="question-block" id="rl83q1"></div>
+    <div class="nav">
+      <button data-nav="back">Back</button>
+      <button data-nav="next">Next</button>
+    </div>
+  </section>
+
+  <section id="screen-rl84" class="card hidden">
+    <h2>RL.8.4</h2>
+    <div class="standard-box">
+      <p><strong>What the standard says:</strong> Determine the meaning of words and phrases as they are used in a text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning and tone, including analogies or allusions to other texts.</p>
+    </div>
+    <h3>Reminder</h3>
+    <p>This standard asks you to think deeply about how words create meaning, mood, tone, and imagery.</p>
+
+    <div class="hint-box">
+      <div class="hint-title">Thinking Hint</div>
+      <div class="thinking">
+        <span>Ask: Does this phrase mean exactly what it says, or is it symbolic?</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <button class="hint-toggle" data-target="hint84">Show Hint</button>
+      <div id="hint84" class="hint-content">In poetry, an object like a boat may symbolize a larger idea such as a life, journey, or choice.</div>
+    </div>
+
+    <h3>Modeled Example 1: Figurative Meaning</h3>
+    <div class="model-box">
+      <p><strong>EOG-Type Question:</strong> In the poem, what does the “boat with a furled sail at rest in a harbor” most likely symbolize?</p>
+      <p><strong>Answer Choices:</strong></p>
+      <p>A. A peaceful vacation by the sea<br>
+      B. A life held back by fear and inaction<br>
+      C. A successful career in sailing<br>
+      D. A random decoration on the speaker’s grave</p>
+      <div class="answer-demo">
+        <p><strong>How to answer using the text:</strong> The speaker says the image pictures not his destination but his life. Because the sail is furled and the boat remains in harbor, the image suggests a life that longed for movement but stayed still out of fear.</p>
+        <p><strong>Correct Answer:</strong> B. A life held back by fear and inaction</p>
+      </div>
+    </div>
+
+    <h3>Modeled Example 2: Word Choice and Tone</h3>
+    <div class="model-box">
+      <p><strong>EOG-Type Question:</strong> What is the effect of the words “restlessness and vague desire” in the final lines of the poem?</p>
+      <p><strong>Answer Choices:</strong></p>
+      <p>A. They create a playful and humorous tone.<br>
+      B. They emphasize the speaker’s deep dissatisfaction and longing.<br>
+      C. They make the poem sound scientific and detached.<br>
+      D. They suggest that the speaker has achieved peace.</p>
+      <div class="answer-demo">
+        <p><strong>How to answer using the text:</strong> These words describe discomfort, emptiness, and longing without fulfillment. They help create a serious, reflective tone and show the emotional cost of living without purpose.</p>
+        <p><strong>Correct Answer:</strong> B. They emphasize the speaker’s deep dissatisfaction and longing.</p>
+      </div>
+    </div>
+
+    <div class="question-block" id="rl84q1"></div>
+    <div class="nav">
+      <button data-nav="back">Back</button>
+      <button data-nav="next">Next</button>
+    </div>
+  </section>
+
+  <section id="screen-rl86" class="card hidden">
+    <h2>RL.8.6</h2>
+    <div class="standard-box">
+      <p><strong>What the standard says:</strong> Analyze how differences in the points of view of the characters and the audience or reader create such effects as suspense or humor.</p>
+    </div>
+    <h3>Reminder</h3>
+    <p>This standard asks you to notice what the reader understands compared with what the character understands and explain the effect of that difference.</p>
+
+    <div class="hint-box">
+      <div class="hint-title">Thinking Hint</div>
+      <div class="thinking">
+        <span>Ask: What does the reader notice that the character does not yet understand?</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <button class="hint-toggle" data-target="hint86">Show Hint</button>
+      <div id="hint86" class="hint-content">Differences in point of view often create suspense because readers sense something important before a character fully realizes it.</div>
+    </div>
+
+    <h3>Modeled Example 1: Reader vs. Character</h3>
+    <div class="model-box">
+      <p><strong>EOG-Type Question:</strong> How does the difference between Alina’s point of view and the reader’s understanding create suspense?</p>
+      <p><strong>Answer Choices:</strong></p>
+      <p>A. The reader knows the exact exam questions before Alina does.<br>
+      B. The reader sees Alina’s growing arrogance and the strain in the friendship before she fully understands the damage.<br>
+      C. The reader is told the spirit is evil while Alina is not.<br>
+      D. The reader knows Tomas will leave the village forever.</p>
+      <div class="answer-demo">
+        <p><strong>How to answer using the text:</strong> As the story develops, readers can see Alina changing and pushing Tomas away. Alina enjoys success at first and does not fully realize what she is losing. That difference creates tension because readers anticipate consequences before she does.</p>
+        <p><strong>Correct Answer:</strong> B. The reader sees Alina’s growing arrogance and the strain in the friendship before she fully understands the damage.</p>
+      </div>
+    </div>
+
+    <h3>Modeled Example 2: Revelation and Effect</h3>
+    <div class="model-box">
+      <p><strong>EOG-Type Question:</strong> What effect does the spirit’s revelation about Tomas have on the reader and on Alina?</p>
+      <p><strong>Answer Choices:</strong></p>
+      <p>A. It creates humor by showing that Tomas tricked everyone.<br>
+      B. It deepens the emotional impact by making Alina and the reader see the true cost of her wish.<br>
+      C. It removes all conflict without changing the story’s meaning.<br>
+      D. It proves the scholarship was never important.</p>
+      <div class="answer-demo">
+        <p><strong>How to answer using the text:</strong> The revelation changes how the earlier events are understood. It shows Tomas’s sacrifice and makes Alina recognize how far pride has taken her. This creates a strong emotional effect rather than humor.</p>
+        <p><strong>Correct Answer:</strong> B. It deepens the emotional impact by making Alina and the reader see the true cost of her wish.</p>
+      </div>
+    </div>
+
+    <div class="question-block" id="rl86q1"></div>
+
+    <div class="drag-shell">
+      <h3>Drag-and-Drop Evidence Challenge</h3>
+      <p><strong>Directions:</strong> Drag the strongest line into the drop zone to support the idea that the poem’s speaker regrets letting fear control life choices.</p>
+      <div id="dragBank" class="drag-bank">
+        <div class="drag-item" draggable="true" data-correct="false">And now I know that we must lift the sail</div>
+        <div class="drag-item" draggable="true" data-correct="true">For love was offered me and I shrank from its disillusionment;</div>
+        <div class="drag-item" draggable="true" data-correct="false">A boat with a furled sail at rest in a harbor.</div>
+        <div class="drag-item" draggable="true" data-correct="false">And catch the winds of destiny</div>
+      </div>
+      <div id="dropZone" class="drop-zone">Drop the strongest evidence here</div>
+      <p id="dragResult" class="small-note"></p>
+    </div>
+
+    <div class="nav">
+      <button data-nav="back">Back</button>
+      <button data-nav="next">Next</button>
+    </div>
+  </section>
+
+  <section id="screen-practiceintro" class="card hidden">
+    <h2>Practice Page</h2>
+    <p>Now you will apply what you learned to a new passage. Read the passage carefully then answer the 8 questions that follow.</p>
+    <div class="nav">
+      <button data-nav="back">Back</button>
+      <button data-nav="next">Next</button>
+    </div>
+  </section>
+
+  <section id="screen-practicetext" class="card hidden">
+    <h2>New Practice Text</h2>
+    <div class="text-box">
+      <p>Beneath a silver moon, in a quiet village surrounded by whispering forests, lived a curious girl named Alina.</p>
+      <p>She often wandered along a narrow path that led to an ancient stone well hidden beneath a great willow tree.</p>
+      <p>The villagers spoke of the well in whispers, warning children never to make wishes near it.</p>
+      <p>They believed the well listened carefully to careless words.</p>
+      <p>Alina never truly believed the stories, but she loved the peaceful place.</p>
+      <p>Most evenings she visited the well with her closest friend, Tomas.</p>
+      <p>Tomas was thoughtful, patient, and always willing to help others.</p>
+      <p>Together they shared riddles, dreams, and plans about what they might become one day.</p>
+      <p>One afternoon their teacher announced a village-wide academic challenge.</p>
+      <p>The winner would receive a scholarship to study in the distant city academy.</p>
+      <p>It was an opportunity that rarely came to children from their small village.</p>
+      <p>Alina desperately wanted to win the scholarship.</p>
+      <p>She studied late into the night, reading every book she could find.</p>
+      <p>Still, many of the lessons confused her.</p>
+      <p>Meanwhile Tomas seemed to understand the material easily.</p>
+      <p>He never bragged, but his answers in class were always correct.</p>
+      <p>Other students began saying Tomas would surely win the scholarship.</p>
+      <p>Each time Alina heard this, frustration twisted inside her chest.</p>
+      <p>One evening after a difficult day of studying, she walked with Tomas to the willow tree.</p>
+      <p>The sky glowed with deep purple clouds as the sun disappeared.</p>
+      <p>Alina kicked a pebble across the dirt path and sighed loudly.</p>
+      <p>“I try so hard,” she muttered, “but it never feels like enough.”</p>
+      <p>Tomas gently reminded her that learning takes time.</p>
+      <p>Still frustrated, Alina leaned over the well and whispered, almost jokingly, “I wish I were the smartest person in the village.”</p>
+      <p>She laughed afterward, as if the idea were impossible.</p>
+      <p>But the water beneath the well shimmered quietly.</p>
+      <p>The next morning something strange happened.</p>
+      <p>During class, the lessons that once confused Alina suddenly seemed clear and simple.</p>
+      <p>Her mind raced ahead of every question the teacher asked.</p>
+      <p>Within days she was solving problems that older students struggled to answer.</p>
+      <p>Word spread quickly through the village about Alina’s sudden brilliance.</p>
+      <p>Soon everyone believed she would easily win the scholarship.</p>
+      <p>At first Alina felt proud and relieved.</p>
+      <p>All the recognition she once dreamed of was finally hers.</p>
+      <p>But slowly her excitement turned into arrogance.</p>
+      <p>When other students struggled with lessons, she rolled her eyes.</p>
+      <p>When Tomas offered an answer, she corrected him sharply in front of the class.</p>
+      <p>Their friendly conversations grew shorter and more uncomfortable.</p>
+      <p>Eventually Tomas stopped walking with her to the willow tree after school.</p>
+      <p>The distance between them felt heavier than any schoolwork.</p>
+      <p>Despite the tension, the day of the academic challenge finally arrived.</p>
+      <p>Students gathered in the village hall to complete the difficult examination.</p>
+      <p>Alina answered every question with confidence.</p>
+      <p>Tomas finished quietly beside her.</p>
+      <p>When the results were announced, Alina had achieved the highest score.</p>
+      <p>The villagers celebrated her victory with cheers and applause.</p>
+      <p>Yet when she looked around the room, she noticed Tomas standing silently near the doorway.</p>
+      <p>His smile was polite, but it did not reach his eyes.</p>
+      <p>That night Alina returned alone to the ancient well.</p>
+      <p>She realized that winning the scholarship felt strangely empty without her friend beside her.</p>
+      <p>As she stared into the dark water, a glowing spirit slowly rose from the well.</p>
+      <p>“You wished to be the smartest,” the spirit said calmly.</p>
+      <p>Alina shook her head in confusion and sadness.</p>
+      <p>“I didn’t mean it,” she said softly.</p>
+      <p>“I only said it because I felt small and afraid of failing.”</p>
+      <p>The spirit studied her carefully and replied, “Magic often listens to the feelings behind careless words.”</p>
+      <p>Tears filled Alina’s eyes as she whispered, “Then I wish I could undo the wish.”</p>
+      <p>The spirit remained silent for a moment before speaking again.</p>
+      <p>“There is something you should know,” it said.</p>
+      <p>“You did not awaken the magic of this well.”</p>
+      <p>Alina looked up in surprise.</p>
+      <p>The spirit explained that Tomas had secretly returned to the well that night and asked the spirit to grant her wish.</p>
+      <p>He believed Alina deserved every opportunity, even if it meant losing his own chance at the scholarship.</p>
+      <p>The truth struck Alina harder than any lesson she had ever learned.</p>
+      <p>Her success had come at the quiet sacrifice of the friend who cared for her most.</p>
+      <p>The next morning Alina found Tomas near the schoolyard.</p>
+      <p>With trembling honesty she apologized for the pride that had pushed him away.</p>
+      <p>She also announced to the village that she would share the scholarship opportunity with Tomas, asking the academy to consider both of them.</p>
+      <p>The villagers were moved by her decision.</p>
+      <p>More importantly, Tomas forgave her, and their friendship slowly returned.</p>
+      <p>Alina still traveled to the academy to study, but she carried a deeper understanding with her.</p>
+      <p>She learned that knowledge can open many doors, but humility and friendship are what truly guide a person through them.</p>
+    </div>
+    <div class="nav">
+      <button data-nav="back">Back</button>
+      <button data-nav="next">Next</button>
+    </div>
+  </section>
+
+  <section id="screen-practicequestions" class="card hidden">
+    <h2>Practice Questions</h2>
+    <div id="practiceQuestions"></div>
+    <div class="nav">
+      <button data-nav="back">Back</button>
+      <button id="submitBtn">Submit</button>
+    </div>
+  </section>
+
+  <section id="screen-results" class="card hidden">
+    <h2>Results</h2>
+    <div id="resultsArea"></div>
+    <div class="nav">
+      <button id="retryBtn">Try Again</button>
+      <button id="certBtn" class="hidden">View Certificate</button>
+    </div>
+  </section>
+
+  <section id="screen-certificate" class="card hidden">
+    <div class="certificate">
+      <h1>Certificate of Mastery</h1>
+      <p>This certifies that</p>
+      <h2 id="certStudentName" style="border:none; margin-bottom:0; color:#8d2348;"></h2>
+      <p>has successfully demonstrated mastery of</p>
+      <p><strong>RL.8.2, RL.8.3, RL.8.4, and RL.8.6</strong></p>
+      <div class="seal">★</div>
+      <div class="score-box">Final Score: <span id="certScore"></span>%</div>
+      <p id="certDate"></p>
+      <p>Excellent work in reading, analyzing, and interpreting literature.</p>
+    </div>
+    <div class="nav">
+      <button id="printBtn">Print Certificate</button>
+      <button id="homeBtn">Return Home</button>
+    </div>
+  </section>
+
+  <div class="footer-note">Created by DWRM, M.Ed</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  document.addEventListener("copy", function(e){ e.preventDefault(); });
+  document.addEventListener("cut", function(e){ e.preventDefault(); });
+  document.addEventListener("paste", function(e){ e.preventDefault(); });
+  document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+  const screens = [
+    "screen-home",
+    "screen-overview",
+    "screen-maintext",
+    "screen-rl82",
+    "screen-rl83",
+    "screen-rl84",
+    "screen-rl86",
+    "screen-practiceintro",
+    "screen-practicetext",
+    "screen-practicequestions",
+    "screen-results",
+    "screen-certificate"
+  ];
+
+  let currentScreen = 0;
+  let studentName = "";
+  let practiceRendered = false;
+  let submitted = false;
+  let dragCorrect = false;
+  let answers = {};
+  let mainAnswerKey = {};
+  let practiceAnswerKey = {};
+
+  const progressBar = document.getElementById("progressBar");
+  const progressLabel = document.getElementById("progressLabel");
+
+  function showScreen(index){
+    currentScreen = index;
+    screens.forEach(function(id, i){
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("hidden", i !== index);
+    });
+    updateProgress();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function updateProgress(){
+    const percent = Math.round((currentScreen / (screens.length - 1)) * 100);
+    progressBar.style.width = percent + "%";
+    progressLabel.textContent = "Progress: " + percent + "%";
+  }
+
+  function shuffleArray(arr){
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function attachHintButtons(){
+    document.querySelectorAll(".hint-toggle").forEach(function(btn){
+      btn.onclick = function(){
+        const target = btn.getAttribute("data-target");
+        const box = document.getElementById(target);
+        if (box) box.classList.toggle("show");
+      };
+    });
+  }
+
+  function renderCheckQuestion(containerId, qObj){
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = "";
+
+    const wrap = document.createElement("div");
+    wrap.innerHTML =
+      '<p><strong>' + qObj.label + '</strong> ' + qObj.question + '</p>' +
+      '<p class="small-note">' + qObj.dok + '</p>';
+
+    const optionHolder = document.createElement("div");
+    const feedback = document.createElement("div");
+    feedback.className = "feedback-box";
+
+    shuffleArray(qObj.options).forEach(function(opt){
+      const div = document.createElement("div");
+      div.className = "option";
+      div.textContent = opt;
+
+      div.addEventListener("click", function(){
+        if (div.dataset.locked === "true") return;
+
+        answers[qObj.id] = opt;
+
+        optionHolder.querySelectorAll(".option").forEach(function(el){
+          el.dataset.locked = "true";
+          if (el.textContent === qObj.answer) el.classList.add("correct");
+          if (el.textContent === opt && opt !== qObj.answer) el.classList.add("incorrect");
+        });
+
+        if (opt === qObj.answer){
+          feedback.className = "feedback-box feedback-correct show";
+          feedback.innerHTML =
+            "<p><strong>Correct.</strong></p>" +
+            "<p><strong>Why this is the best answer:</strong> " + qObj.explanation + "</p>";
+        } else {
+          feedback.className = "feedback-box feedback-wrong show";
+          feedback.innerHTML =
+            "<p><strong>Not quite.</strong></p>" +
+            "<p><strong>Correct Answer:</strong> " + qObj.answer + "</p>" +
+            "<p><strong>Why this answer is the most suitable:</strong> " + qObj.explanation + "</p>" +
+            "<p><strong>Why your answer is not the best fit:</strong> " + qObj.wrongReason + "</p>";
+        }
+      });
+
+      optionHolder.appendChild(div);
+    });
+
+    wrap.appendChild(optionHolder);
+    wrap.appendChild(feedback);
+    container.appendChild(wrap);
+  }
+
+  function renderMainQuestions(){
+    renderCheckQuestion("rl82q1", {
+      id:"rl82main",
+      label:"RL.8.2 Check",
+      dok:"DOK 4",
+      question:"Which line best supports the theme that people must act with courage to create meaning in life?",
+      options:[
+        "And now I know that we must lift the sail",
+        "Sorrow knocked at my door, but I was afraid;",
+        "I have studied many times",
+        "The marble which was chiseled for me--"
+      ],
+      answer:"And now I know that we must lift the sail",
+      explanation:"This line directly expresses the speaker’s realization that action is necessary. It moves beyond regret and states the lesson that meaningful living requires courage and motion.",
+      wrongReason:"Your choice may connect to fear or reflection, but it does not state the poem’s final lesson as clearly and directly."
+    });
+
+    renderCheckQuestion("rl83q1", {
+      id:"rl83main",
+      label:"RL.8.3 Check",
+      dok:"DOK 4",
+      question:"How does Alina’s line, “I wish I were the smartest person in the village,” affect the story?",
+      options:[
+        "It reveals her insecurity and sets the magical conflict in motion.",
+        "It proves she no longer cares about Tomas.",
+        "It resolves the central conflict immediately.",
+        "It shows she plans to leave the village that night."
+      ],
+      answer:"It reveals her insecurity and sets the magical conflict in motion.",
+      explanation:"The line grows out of Alina’s frustration and fear of not being enough. It also triggers the strange events that shape the rest of the plot.",
+      wrongReason:"The line does not instantly solve the problem, announce a departure, or prove complete rejection of Tomas. Its main role is to reveal character and start the conflict."
+    });
+
+    renderCheckQuestion("rl84q1", {
+      id:"rl84main",
+      label:"RL.8.4 Check",
+      dok:"DOK 4",
+      question:"What is the figurative meaning of the final image, “a boat longing for the sea and yet afraid”?",
+      options:[
+        "A person deeply wanting a fuller life but fearing the risks required to pursue it",
+        "A sailor who forgot how to travel",
+        "A village that is too far from the ocean",
+        "A storm that is about to destroy a harbor"
+      ],
+      answer:"A person deeply wanting a fuller life but fearing the risks required to pursue it",
+      explanation:"The boat symbolizes the speaker’s life. Longing for the sea represents the desire for meaning and experience, while fear keeps that desire from being fulfilled.",
+      wrongReason:"The image is symbolic, not literal. The best answer must connect the boat to the speaker’s inner struggle."
+    });
+
+    renderCheckQuestion("rl86q1", {
+      id:"rl86main",
+      label:"RL.8.6 Check",
+      dok:"DOK 4",
+      question:"How does the difference between what Alina understands and what the reader notices create suspense?",
+      options:[
+        "Readers can see her pride damaging the friendship before she fully understands its consequences.",
+        "Readers know the spirit will appear in the first paragraph.",
+        "Readers understand every exam answer while Alina does not.",
+        "Readers know Tomas dislikes learning from the start."
+      ],
+      answer:"Readers can see her pride damaging the friendship before she fully understands its consequences.",
+      explanation:"As Alina becomes more arrogant, readers can sense the emotional distance growing between her and Tomas. This creates tension because the reader anticipates a painful outcome before Alina fully realizes it.",
+      wrongReason:"The story does not give readers secret exam answers or prove Tomas hates learning. The suspense comes from emotional and relational consequences."
+    });
+
+    mainAnswerKey = {
+      rl82main:"And now I know that we must lift the sail",
+      rl83main:"It reveals her insecurity and sets the magical conflict in motion.",
+      rl84main:"A person deeply wanting a fuller life but fearing the risks required to pursue it",
+      rl86main:"Readers can see her pride damaging the friendship before she fully understands its consequences."
+    };
+  }
+
+  function renderPracticeQuestions(){
+    if (practiceRendered) return;
+    practiceRendered = true;
+
+    const practiceData = [
+      {
+        id:"q1",
+        label:"RL.8.2 Question 1",
+        dok:"DOK 3",
+        question:"Which statement best expresses a theme of the story about Alina and Tomas?",
+        options:[
+          "True success has little value when it is gained without humility and friendship.",
+          "Magic always solves problems fairly for everyone involved.",
+          "Scholarships matter more than relationships.",
+          "People should hide their talents to keep friends."
+        ],
+        answer:"True success has little value when it is gained without humility and friendship."
+      },
+      {
+        id:"q2",
+        label:"RL.8.2 Question 2",
+        dok:"DOK 4",
+        question:"How does the story develop its theme over time?",
+        options:[
+          "It moves from Alina’s desire for achievement, to pride and isolation, to the realization that friendship and humility matter more than winning alone.",
+          "It begins as a mystery and ends by proving the villagers were foolish for believing in magic.",
+          "It shows that Tomas becomes jealous and takes revenge on Alina.",
+          "It shifts from school competition to a lesson about how to make wishes correctly."
+        ],
+        answer:"It moves from Alina’s desire for achievement, to pride and isolation, to the realization that friendship and humility matter more than winning alone."
+      },
+      {
+        id:"q3",
+        label:"RL.8.3 Question 1",
+        dok:"DOK 3",
+        question:"How does Tomas’s decision to ask the spirit to grant Alina’s wish reveal his character?",
+        options:[
+          "It shows that he is generous and selfless, even when it may cost him personally.",
+          "It proves that he cares more about magic than about friendship.",
+          "It reveals that he wants Alina to fail publicly.",
+          "It suggests that he is afraid to compete honestly."
+        ],
+        answer:"It shows that he is generous and selfless, even when it may cost him personally."
+      },
+      {
+        id:"q4",
+        label:"RL.8.3 Question 2",
+        dok:"DOK 4",
+        question:"Which incident most directly provokes Alina’s final decision to share the scholarship opportunity?",
+        options:[
+          "The spirit’s explanation that Tomas sacrificed his own chance by asking for her wish to be granted",
+          "The teacher’s announcement of the academic challenge",
+          "The villagers cheering for her in the hall",
+          "Her first walk to the well with Tomas"
+        ],
+        answer:"The spirit’s explanation that Tomas sacrificed his own chance by asking for her wish to be granted"
+      },
+      {
+        id:"q5",
+        label:"RL.8.4 Question 1",
+        dok:"DOK 3",
+        question:"What does the phrase “frustration twisted inside her chest” suggest about Alina’s feelings?",
+        options:[
+          "Her emotions are intense and physically unsettling.",
+          "She is becoming ill from the cold weather.",
+          "She is excited by Tomas’s success.",
+          "She feels calm and patient."
+        ],
+        answer:"Her emotions are intense and physically unsettling."
+      },
+      {
+        id:"q6",
+        label:"RL.8.4 Question 2",
+        dok:"DOK 4",
+        question:"How does the description of the well as listening to “careless words” affect the story’s tone?",
+        options:[
+          "It creates a mysterious and cautionary tone by suggesting that ordinary speech may carry dangerous consequences.",
+          "It creates a humorous tone by making the villagers seem silly.",
+          "It creates a scientific tone by explaining how wells store sound.",
+          "It creates a cheerful tone by showing the well is friendly."
+        ],
+        answer:"It creates a mysterious and cautionary tone by suggesting that ordinary speech may carry dangerous consequences."
+      },
+      {
+        id:"q7",
+        label:"RL.8.6 Question 1",
+        dok:"DOK 3",
+        question:"How does the difference between Alina’s perspective and the reader’s perspective create suspense in the middle of the story?",
+        options:[
+          "Readers can sense her growing arrogance and the weakening friendship before she understands how serious the damage has become.",
+          "Readers know the exact score of the competition before the students do.",
+          "Readers understand that the villagers plan to punish Alina.",
+          "Readers know that Tomas wants to leave the village forever."
+        ],
+        answer:"Readers can sense her growing arrogance and the weakening friendship before she understands how serious the damage has become."
+      },
+      {
+        id:"q8",
+        label:"RL.8.6 Question 2",
+        dok:"DOK 4",
+        question:"What effect does the revelation about Tomas have on the reader’s understanding of earlier events?",
+        options:[
+          "It reframes Alina’s success by showing that her victory was tied to Tomas’s sacrifice, deepening the emotional impact of the story.",
+          "It proves that the scholarship competition was unfair from the start.",
+          "It makes the story humorous because Tomas kept a harmless secret.",
+          "It shows that the spirit tricked both children for amusement."
+        ],
+        answer:"It reframes Alina’s success by showing that her victory was tied to Tomas’s sacrifice, deepening the emotional impact of the story."
+      }
+    ];
+
+    const practiceWrap = document.getElementById("practiceQuestions");
+    practiceWrap.innerHTML = "";
+
+    practiceData.forEach(function(qObj){
+      const block = document.createElement("div");
+      block.className = "question-block";
+      block.id = "block-" + qObj.id;
+
+      const title = document.createElement("p");
+      title.innerHTML = "<strong>" + qObj.label + "</strong> " + qObj.question + "<br><span class='small-note'>" + qObj.dok + "</span>";
+      block.appendChild(title);
+
+      shuffleArray(qObj.options).forEach(function(opt){
+        const option = document.createElement("div");
+        option.className = "option";
+        option.textContent = opt;
+        option.addEventListener("click", function(){
+          if (submitted) return;
+          answers[qObj.id] = opt;
+          block.querySelectorAll(".option").forEach(function(el){
+            el.classList.remove("selected");
+          });
+          option.classList.add("selected");
+        });
+        block.appendChild(option);
+      });
+
+      practiceWrap.appendChild(block);
+    });
+
+    practiceAnswerKey = {};
+    practiceData.forEach(function(q){
+      practiceAnswerKey[q.id] = q.answer;
+    });
+  }
+
+  function markPractice(){
+    Object.keys(practiceAnswerKey).forEach(function(id){
+      const block = document.getElementById("block-" + id);
+      if (!block) return;
+      block.querySelectorAll(".option").forEach(function(opt){
+        if (opt.textContent === practiceAnswerKey[id]) opt.classList.add("correct");
+        if (answers[id] === opt.textContent && answers[id] !== practiceAnswerKey[id]) opt.classList.add("incorrect");
+      });
+    });
+  }
+
+  function scoreAll(){
+    const allKeys = Object.assign({}, mainAnswerKey, practiceAnswerKey);
+    let correct = 0;
+    const total = Object.keys(allKeys).length + 1;
+
+    Object.keys(allKeys).forEach(function(key){
+      if (answers[key] === allKeys[key]) correct++;
+    });
+
+    if (dragCorrect) correct++;
+
+    return {
+      correct: correct,
+      total: total,
+      percent: Math.round((correct / total) * 100)
+    };
+  }
+
+  function submitPractice(){
+    submitted = true;
+    markPractice();
+
+    const result = scoreAll();
+    const area = document.getElementById("resultsArea");
+    const certBtn = document.getElementById("certBtn");
+
+    area.innerHTML =
+      "<p><strong>" + studentName + "</strong>, you answered <strong>" + result.correct + "</strong> out of <strong>" + result.total + "</strong> scored items correctly.</p>" +
+      "<p class='score-box'>Your Score: " + result.percent + "%</p>" +
+      (result.percent >= 80
+        ? "<div class='standard-box'><p>Congratulations. You earned your certificate because you reached the mastery goal of 80% or higher.</p></div>"
+        : "<div class='warning'><p>You did not reach 80% yet. Review the standards, think carefully about the text evidence, and try again.</p></div>"
+      );
+
+    certBtn.classList.toggle("hidden", result.percent < 80);
+    document.getElementById("certStudentName").textContent = studentName;
+    document.getElementById("certScore").textContent = result.percent;
+    document.getElementById("certDate").textContent = "Awarded on " + new Date().toLocaleDateString();
+
+    showScreen(10);
+  }
+
+  function fullReset(){
+    answers = {};
+    submitted = false;
+    practiceRendered = false;
+    dragCorrect = false;
+    document.getElementById("practiceQuestions").innerHTML = "";
+    document.getElementById("dragResult").textContent = "";
+    const zone = document.getElementById("dropZone");
+    zone.textContent = "Drop the strongest evidence here";
+    zone.classList.remove("filled");
+    renderMainQuestions();
+    setupDragDrop();
+    attachHintButtons();
+    showScreen(0);
+  }
+
+  function setupDragDrop(){
+    const bank = document.getElementById("dragBank");
+    const zone = document.getElementById("dropZone");
+    const result = document.getElementById("dragResult");
+    if (!bank || !zone) return;
+
+    zone.addEventListener("dragover", function(e){
+      e.preventDefault();
+    });
+
+    zone.addEventListener("drop", function(e){
+      e.preventDefault();
+      if (submitted) return;
+
+      const text = e.dataTransfer.getData("text/plain");
+      const correct = e.dataTransfer.getData("correct") === "true";
+
+      zone.textContent = text;
+      zone.classList.add("filled");
+      dragCorrect = correct;
+
+      if (correct){
+        result.textContent = "Correct. This line most directly shows the speaker turning away from opportunity because fear controlled life choices.";
+        result.style.color = "#8c6610";
+      } else {
+        result.textContent = "Not the strongest choice. This line connects to the poem, but it does not most directly prove regret over fear-driven choices.";
+        result.style.color = "#8d2348";
+      }
+    });
+
+    bank.querySelectorAll(".drag-item").forEach(function(item){
+      item.addEventListener("dragstart", function(e){
+        e.dataTransfer.setData("text/plain", item.textContent);
+        e.dataTransfer.setData("correct", item.dataset.correct);
+      });
+    });
+  }
+
+  document.getElementById("startBtn").addEventListener("click", function(){
+    const name = document.getElementById("studentName").value.trim();
+    if (!name){
+      alert("Please enter your name before beginning.");
+      return;
+    }
+    studentName = name;
+    renderMainQuestions();
+    setupDragDrop();
+    attachHintButtons();
+    showScreen(1);
+  });
+
+  document.querySelectorAll("[data-nav='next']").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (currentScreen === 8 && !practiceRendered){
+        renderPracticeQuestions();
+      }
+      if (currentScreen < 9){
+        showScreen(currentScreen + 1);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-nav='back']").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (currentScreen > 0){
+        showScreen(currentScreen - 1);
+      }
+    });
+  });
+
+  document.getElementById("submitBtn").addEventListener("click", submitPractice);
+  document.getElementById("retryBtn").addEventListener("click", fullReset);
+  document.getElementById("certBtn").addEventListener("click", function(){ showScreen(11); });
+  document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+  document.getElementById("homeBtn").addEventListener("click", fullReset);
+
+  showScreen(0);
+})();
+</script>
+</body>
+</html>
